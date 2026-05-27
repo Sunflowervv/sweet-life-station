@@ -265,31 +265,11 @@ Page({
   },
 
   onWaterTap() {
-    this._debounce('water', () => {
-      this._showFloatTip('water')
-      wx.vibrateShort({ type: 'light' })
-      this.setData({ waterAnim: true })
-      setTimeout(() => { this.setData({ waterAnim: false }) }, 600)
-      const count = wx.getStorageSync('water_total_count') || 0
-      wx.setStorageSync('water_total_count', count + 1)
-      growth.addExp('water')
-      this._loadLevelInfo()
-      setTimeout(() => {
-        wx.navigateTo({ url: '/pages/water/water' })
-      }, 800)
-    }, 2000)
+    wx.navigateTo({ url: '/pages/water/water' })
   },
 
   onMuyuTap() {
-    this._debounce('muyu', () => {
-      this._showFloatTip('muyu')
-      wx.vibrateShort({ type: 'light' })
-      this.setData({ muyuAnim: true })
-      setTimeout(() => { this.setData({ muyuAnim: false }) }, 400)
-      setTimeout(() => {
-        wx.navigateTo({ url: '/pages/muyu/muyu' })
-      }, 800)
-    }, 2000)
+    wx.navigateTo({ url: '/pages/muyu/muyu' })
   },
 
   _showFloatTip(type) {

@@ -1,44 +1,40 @@
-<view class="container">
-  <view class="muyu-area" bindtap="tapMuyu">
-    <view class="floating-tips">
-      <view class="tip-item {{item.show ? 'tip-show' : ''}}" wx:for="{{tips}}" wx:key="index">
-        {{item.text}}
-      </view>
+<view class="muyu-page" bindtap="tapMuyu">
+  <view class="floating-tips">
+    <view class="tip-item {{item.show ? 'tip-show' : ''}} {{item.gold ? 'tip-gold' : ''}} {{item.dir === 'left' ? 'tip-left' : 'tip-right'}}" wx:for="{{tips}}" wx:key="id">
+      {{item.text}}
+    </view>
+  </view>
+
+  <view class="audio-capsule {{audioOn ? 'audio-on' : 'audio-off'}}" catchtap="toggleAudio">
+    <text class="audio-dot">{{audioOn ? '🔔' : '🔕'}}</text>
+  </view>
+
+  <view class="muyu-center">
+    <view class="stat-display">
+      <text class="stat-number">{{todayCount}}</text>
+      <text class="stat-sub">今日积攒功德</text>
     </view>
 
     <view class="muyu-wrapper {{tapping ? 'muyu-tap' : ''}}">
+      <view class="halo-ring {{haloShow ? 'halo-expand' : ''}}"></view>
+      <view class="halo-ring halo-ring-2 {{haloShow ? 'halo-expand' : ''}}"></view>
       <view class="muyu-body">
         <view class="muyu-top"></view>
         <view class="muyu-mid"></view>
         <view class="muyu-bottom"></view>
         <view class="muyu-line"></view>
         <view class="muyu-dot"></view>
+        <view class="muyu-highlight"></view>
       </view>
     </view>
 
-    <text class="tap-hint">轻触木鱼 · 积攒功德</text>
+    <text class="tap-hint">轻触屏幕 · 积攒功德</text>
   </view>
 
-  <view class="stats-card card">
-    <view class="stats-row">
-      <view class="stat-block">
-        <text class="stat-number">{{totalCount}}</text>
-        <text class="stat-label">累计敲击</text>
-      </view>
-      <view class="stat-divider"></view>
-      <view class="stat-block">
-        <text class="stat-number">{{todayCount}}</text>
-        <text class="stat-label">今日敲击</text>
-      </view>
-    </view>
-  </view>
-
-  <view class="tip-pool card">
-    <view class="card-title">
-      <text>提示词库</text>
-    </view>
-    <view class="pool-grid">
-      <view class="pool-tag" wx:for="{{tipPool}}" wx:key="index">{{item}}</view>
+  <view class="bottom-bar">
+    <view class="bottom-stat">
+      <text class="bottom-label">累计功德</text>
+      <text class="bottom-value">{{totalCount}}</text>
     </view>
   </view>
 </view>
