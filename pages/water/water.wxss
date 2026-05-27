@@ -14,19 +14,50 @@
 
 .cup-wrapper {
   position: relative;
-  width: 200rpx;
-  height: 240rpx;
+  width: 220rpx;
+  height: 280rpx;
   margin-bottom: 16rpx;
 }
 
 .cup-body {
-  width: 160rpx;
-  height: 220rpx;
-  border: 4rpx solid #000639;
-  border-radius: 0 0 24rpx 24rpx;
+  width: 170rpx;
+  height: 250rpx;
+  border-radius: 0 0 28rpx 28rpx;
   position: relative;
   overflow: hidden;
-  background: #FFFFFF;
+  background: rgba(255, 255, 255, 0.35);
+  border: none;
+  box-shadow:
+    inset 2rpx 0 6rpx rgba(255, 255, 255, 0.8),
+    inset -2rpx 0 6rpx rgba(255, 255, 255, 0.4),
+    inset 0 2rpx 4rpx rgba(255, 255, 255, 0.9),
+    inset 0 -4rpx 12rpx rgba(0, 6, 57, 0.04),
+    0 8rpx 24rpx rgba(0, 6, 57, 0.08),
+    0 2rpx 6rpx rgba(0, 6, 57, 0.04);
+}
+
+.cup-glass-highlight {
+  position: absolute;
+  top: 0;
+  left: 8rpx;
+  width: 6rpx;
+  height: 80%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.1), transparent);
+  border-radius: 3rpx;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.cup-glass-edge {
+  position: absolute;
+  top: 0;
+  left: 16rpx;
+  width: 3rpx;
+  height: 60%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent);
+  border-radius: 2rpx;
+  z-index: 10;
+  pointer-events: none;
 }
 
 .cup-water {
@@ -34,66 +65,147 @@
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(180deg, rgba(169, 186, 157, 0.3), rgba(169, 186, 157, 0.6));
-  border-radius: 0 0 20rpx 20rpx;
-  transition: height 0.5s ease;
+  transition: height 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 2;
 }
 
-.cup-waves {
+.water-body-fill {
+  position: absolute;
+  top: 20rpx;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, #99DE9F 0%, #8BD6C8 40%, #A4E3E6 100%);
+  border-radius: 0 0 24rpx 24rpx;
+  opacity: 0.75;
+}
+
+.water-surface {
+  position: absolute;
+  top: -8rpx;
+  left: -10%;
+  width: 120%;
+  height: 24rpx;
+  z-index: 3;
+}
+
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 20rpx;
+  left: -50%;
+  top: 0;
+  border-radius: 40%;
+}
+
+.wave-1 {
+  background: rgba(153, 222, 159, 0.5);
+  animation: waveSwing 3s ease-in-out infinite;
+}
+
+.wave-2 {
+  background: rgba(164, 227, 230, 0.35);
+  animation: waveSwing 4s ease-in-out infinite 0.8s;
+  top: 4rpx;
+}
+
+.wave-3 {
+  background: rgba(153, 222, 159, 0.2);
+  animation: waveSwing 3.5s ease-in-out infinite 1.6s;
+  top: 8rpx;
+}
+
+@keyframes waveSwing {
+  0%, 100% {
+    transform: translateX(-8%) rotate(-1deg);
+  }
+  50% {
+    transform: translateX(8%) rotate(1deg);
+  }
+}
+
+.cup-empty-frost {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  overflow: hidden;
-  pointer-events: none;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+  z-index: 4;
+  border-radius: 0 0 28rpx 28rpx;
 }
 
-.wave {
+.cup-inner-shadow {
   position: absolute;
-  top: -4rpx;
-  left: -20%;
-  width: 140%;
-  height: 16rpx;
-  border-radius: 50%;
-  background: rgba(169, 186, 157, 0.15);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-shadow:
+    inset 4rpx 0 8rpx rgba(0, 6, 57, 0.03),
+    inset -4rpx 0 8rpx rgba(0, 6, 57, 0.02),
+    inset 0 -8rpx 16rpx rgba(0, 6, 57, 0.04);
+  z-index: 8;
+  pointer-events: none;
+  border-radius: 0 0 28rpx 28rpx;
 }
 
-.wave-1 {
-  animation: waveMove 3s ease-in-out infinite;
-}
-
-.wave-2 {
-  animation: waveMove 3s ease-in-out infinite 1.5s;
-  opacity: 0.5;
-}
-
-@keyframes waveMove {
-  0%, 100% { transform: translateX(-10%); }
-  50% { transform: translateX(10%); }
+.cup-bottom-glow {
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 20rpx;
+  background: radial-gradient(ellipse, rgba(153, 222, 159, 0.15), transparent);
+  z-index: 1;
+  pointer-events: none;
 }
 
 .cup-handle {
   position: absolute;
-  right: -28rpx;
-  top: 40rpx;
-  width: 36rpx;
-  height: 80rpx;
-  border: 4rpx solid #000639;
+  right: -30rpx;
+  top: 50rpx;
+  width: 38rpx;
+  height: 90rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.5);
   border-left: none;
-  border-radius: 0 20rpx 20rpx 0;
+  border-radius: 0 22rpx 22rpx 0;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    2rpx 0 6rpx rgba(0, 6, 57, 0.04),
+    inset -2rpx 0 4rpx rgba(255, 255, 255, 0.3);
+}
+
+.handle-highlight {
+  position: absolute;
+  top: 8rpx;
+  right: 4rpx;
+  width: 3rpx;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), transparent);
+  border-radius: 2rpx;
 }
 
 .cup-full .cup-body {
-  border-color: #000639;
+  box-shadow:
+    inset 2rpx 0 6rpx rgba(255, 255, 255, 0.8),
+    inset -2rpx 0 6rpx rgba(255, 255, 255, 0.4),
+    inset 0 2rpx 4rpx rgba(255, 255, 255, 0.9),
+    inset 0 -4rpx 12rpx rgba(0, 6, 57, 0.04),
+    0 8rpx 28rpx rgba(153, 222, 159, 0.2),
+    0 2rpx 6rpx rgba(0, 6, 57, 0.04);
 }
 
-.cup-full .cup-water {
-  background: linear-gradient(180deg, rgba(95, 110, 86, 0.5), rgba(95, 110, 86, 0.8));
+.cup-full .water-body-fill {
+  opacity: 0.85;
 }
 
 .cup-full .cup-handle {
-  border-color: #000639;
+  border-color: rgba(153, 222, 159, 0.5);
+  box-shadow:
+    2rpx 0 8rpx rgba(153, 222, 159, 0.15),
+    inset -2rpx 0 4rpx rgba(255, 255, 255, 0.3);
 }
 
 .cup-full .cup-label {
@@ -116,7 +228,7 @@
 .water-current {
   font-size: 56rpx;
   font-weight: 700;
-  color: var(--primary-deep);
+  color: #000639;
   line-height: 1;
 }
 
@@ -126,13 +238,15 @@
 
 .water-divider {
   font-size: 32rpx;
-  color: var(--text-light);
+  color: #5C6186;
   margin: 0 8rpx;
+  font-weight: 700;
 }
 
 .water-target {
   font-size: 28rpx;
-  color: var(--text-sub);
+  color: #5C6186;
+  font-weight: 700;
 }
 
 .water-progress {
@@ -144,22 +258,23 @@
 
 .water-bar {
   flex: 1;
-  height: 12rpx;
-  background: rgba(169, 186, 157, 0.1);
-  border-radius: 6rpx;
+  height: 14rpx;
+  background: rgba(0, 6, 57, 0.05);
+  border-radius: 7rpx;
   overflow: hidden;
 }
 
 .water-fill {
   height: 100%;
   background: linear-gradient(90deg, #99DE9F, #FFB850);
-  border-radius: 6rpx;
+  border-radius: 7rpx;
   transition: width 0.5s ease;
 }
 
 .water-percent {
   font-size: 24rpx;
-  color: var(--text-light);
+  color: #000639;
+  font-weight: 700;
   min-width: 60rpx;
   text-align: right;
 }
@@ -173,7 +288,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 16rpx 0;
-  border-bottom: 1rpx solid rgba(169, 186, 157, 0.08);
+  border-bottom: 1rpx solid rgba(0, 6, 57, 0.05);
 }
 
 .setting-row:last-child {
@@ -182,7 +297,8 @@
 
 .setting-label {
   font-size: 28rpx;
-  color: var(--text-main);
+  color: #5C6186;
+  font-weight: 500;
 }
 
 .setting-control {
@@ -195,24 +311,38 @@
   width: 56rpx;
   height: 56rpx;
   border-radius: 50%;
-  background: rgba(169, 186, 157, 0.08);
-  color: var(--primary-deep);
   font-size: 32rpx;
-  font-weight: 600;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.2s ease;
 }
 
-.setting-btn:active {
-  background: var(--primary-deep);
+.btn-minus {
+  background: #FEEBEB;
+  color: #F76360;
+}
+
+.btn-minus:active {
+  background: #F76360;
+  color: #FFFFFF;
+}
+
+.btn-plus {
+  background: #EEF9EF;
+  color: #99DE9F;
+}
+
+.btn-plus:active {
+  background: #99DE9F;
   color: #FFFFFF;
 }
 
 .setting-value {
   font-size: 28rpx;
-  font-weight: 600;
-  color: var(--text-main);
+  font-weight: 700;
+  color: #000639;
   min-width: 120rpx;
   text-align: center;
 }
@@ -234,28 +364,28 @@
 
 .history-date {
   font-size: 24rpx;
-  color: var(--text-sub);
+  color: #5C6186;
   min-width: 120rpx;
 }
 
 .history-bar-bg {
   flex: 1;
   height: 8rpx;
-  background: rgba(169, 186, 157, 0.1);
+  background: rgba(0, 6, 57, 0.05);
   border-radius: 4rpx;
   overflow: hidden;
 }
 
 .history-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #99DE9F, #FFB850);
+  background: #99DE9F;
   border-radius: 4rpx;
   transition: width 0.3s;
 }
 
 .history-amount {
   font-size: 24rpx;
-  color: var(--text-sub);
+  color: #5C6186;
   min-width: 80rpx;
   text-align: right;
 }

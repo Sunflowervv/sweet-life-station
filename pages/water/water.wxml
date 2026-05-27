@@ -3,13 +3,23 @@
     <view class="cup-area" bindtap="drinkWater">
       <view class="cup-wrapper {{reached ? 'cup-full' : ''}}">
         <view class="cup-body">
-          <view class="cup-water" style="height: {{waterPercent}}%"></view>
-          <view class="cup-waves">
-            <view class="wave wave-1"></view>
-            <view class="wave wave-2"></view>
+          <view class="cup-glass-highlight"></view>
+          <view class="cup-glass-edge"></view>
+          <view class="cup-water" style="height: {{waterPercent}}%">
+            <view class="water-surface">
+              <view class="wave wave-1"></view>
+              <view class="wave wave-2"></view>
+              <view class="wave wave-3"></view>
+            </view>
+            <view class="water-body-fill"></view>
           </view>
+          <view class="cup-empty-frost" wx:if="{{waterPercent < 5}}"></view>
+          <view class="cup-inner-shadow"></view>
+          <view class="cup-bottom-glow"></view>
         </view>
-        <view class="cup-handle"></view>
+        <view class="cup-handle">
+          <view class="handle-highlight"></view>
+        </view>
       </view>
       <text class="cup-label" wx:if="{{reached}}">今日饮水达标，太棒了！</text>
     </view>
@@ -36,18 +46,18 @@
     <view class="setting-row">
       <text class="setting-label">单杯容量</text>
       <view class="setting-control">
-        <view class="setting-btn" bindtap="decreaseCup">-</view>
+        <view class="setting-btn btn-minus" bindtap="decreaseCup">-</view>
         <text class="setting-value">{{cupSize}} ml</text>
-        <view class="setting-btn" bindtap="increaseCup">+</view>
+        <view class="setting-btn btn-plus" bindtap="increaseCup">+</view>
       </view>
     </view>
 
     <view class="setting-row">
       <text class="setting-label">每日目标</text>
       <view class="setting-control">
-        <view class="setting-btn" bindtap="decreaseGoal">-</view>
+        <view class="setting-btn btn-minus" bindtap="decreaseGoal">-</view>
         <text class="setting-value">{{dailyGoal}} ml</text>
-        <view class="setting-btn" bindtap="increaseGoal">+</view>
+        <view class="setting-btn btn-plus" bindtap="increaseGoal">+</view>
       </view>
     </view>
   </view>
