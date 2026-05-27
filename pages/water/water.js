@@ -1,5 +1,30 @@
 const { getToday } = require('../../utils/util')
 
+const TIP_POOL_EARLY = [
+  '吨吨吨... 唤醒身体啦 🌿',
+  '给细胞洗个澡吧 ✨',
+  '水润少女今日营业 🥤',
+  '咕嘟咕嘟，变美第一步 🍓'
+]
+
+const TIP_POOL_MID = [
+  '皮肤正在变透亮哦 💧',
+  '今天也是水灵灵的女孩 🌸',
+  '保持水分，活力满格 ⚡',
+  '认真生活的你超迷人 🍯'
+]
+
+const TIP_POOL_LATE = [
+  '马上就要达成目标啦，加油 🏆',
+  '今天的饮水任务完成得超棒 🎈',
+  '水分充足，疲劳退散 💤'
+]
+
+const TIP_POOL_DONE = [
+  '满分！今日已是一颗饱满多汁的水蜜桃 🍑',
+  '终极水润达成！吹爆你的自律力 ✨'
+]
+
 Page({
   data: {
     todayAmount: 0,
@@ -7,8 +32,11 @@ Page({
     cupSize: 250,
     waterPercent: 0,
     reached: false,
-    historyList: []
+    historyList: [],
+    tips: []
   },
+
+  tipIndex: 0,
 
   onLoad() {
     this.loadSettings()
@@ -65,14 +93,51 @@ Page({
     this.setData({ historyList })
   },
 
+  getTipText(percent) {
+    let pool
+    if (percent >= 100) {
+      pool = TIP_POOL_DONE
+    } else if (percent >= 71) {
+      pool = TIP_POOL_LATE
+    } else if (percent >= 31) {
+      pool = TIP_POOL_MID
+    } else {
+      pool = TIP_POOL_EARLY
+    }
+    return pool[Math.floor(Math.random() * pool.length)]
+  },
+
   drinkWater() {
     wx.vibrateShort({ type: 'light' })
+
     const today = getToday()
     const allData = wx.getStorageSync('water_records') || {}
     const current = allData[today] || 0
     const newAmount = current + this.data.cupSize
     allData[today] = newAmount
     wx.setStorageSync('water_records', allData)
+
+    const newPercent = this.data.dailyGoal > 0 ? Math.min(Math.round(newAmount / this.data.dailyGoal * 100), 100) : 0
+    const tipText = this.getTipText(newPercent)
+    const isMint = Math.random() < 0.4
+    const dir = Math.random() < 0.5 ? 'left' : 'right'
+    const tipId = this.tipIndex++
+
+    const tips = this.data.tips.concat([{
+      id: tipId,
+      text: tipText,
+      show: true,
+      mint: isMint,
+      dir: dir
+    }])
+
+    this.setData({ tips })
+
+    setTimeout(() => {
+      const currentTips = this.data.tips.filter(t => t.id !== tipId)
+      this.setData({ tips: currentTips })
+    }, 1600)
+
     this.loadTodayData()
     this.loadHistory()
   },

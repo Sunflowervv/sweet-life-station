@@ -1,6 +1,12 @@
 <view class="container">
   <view class="water-hero card">
     <view class="cup-area" bindtap="drinkWater">
+      <view class="floating-tips">
+        <view class="tip-item {{item.show ? 'tip-show' : ''}} {{item.mint ? 'tip-mint' : ''}} {{item.dir === 'left' ? 'tip-left' : 'tip-right'}}" wx:for="{{tips}}" wx:key="id">
+          {{item.text}}
+        </view>
+      </view>
+
       <view class="cup-wrapper {{reached ? 'cup-full' : ''}}">
         <view class="cup-body">
           <view class="cup-glass-highlight"></view>
