@@ -1,0 +1,156 @@
+<view class="container">
+  <view class="card height-card">
+    <view class="card-title">
+      <text>📏 基础数据</text>
+    </view>
+    <view class="height-row">
+      <text class="height-label">身高</text>
+      <view class="height-input-wrap">
+        <input class="height-input" type="digit" placeholder="170" value="{{userHeight}}" bindinput="onHeightInput" bindblur="saveHeight" />
+        <text class="height-unit">cm</text>
+      </view>
+      <view class="bmi-capsule {{bmiTagClass}}" wx:if="{{bmiValue}}">
+        <text class="bmi-capsule-label">BMI</text>
+        <text class="bmi-capsule-val">{{bmiValue}}</text>
+        <text class="bmi-capsule-tag">{{bmiTag}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">
+      <text>📊 体重与饮食状态</text>
+      <view class="period-tabs">
+        <text class="period-tab {{period === 7 ? 'active' : ''}}" data-period="7" bindtap="switchPeriod">7天</text>
+        <text class="period-tab {{period === 30 ? 'active' : ''}}" data-period="30" bindtap="switchPeriod">30天</text>
+      </view>
+    </view>
+
+    <view class="chart-container" wx:if="{{chartData.length >= 2}}">
+      <canvas type="2d" id="weightChart" class="weight-chart-canvas"></canvas>
+    </view>
+
+    <view class="chart-empty" wx:else>
+      <view class="mock-chart">
+        <view class="mock-y-axis">
+          <text class="mock-y-label">58</text>
+          <text class="mock-y-label">56</text>
+          <text class="mock-y-label">54</text>
+        </view>
+        <view class="mock-chart-body">
+          <view class="mock-points-row">
+            <view class="mock-point-col">
+              <text class="mock-diet-icon-bound" style="bottom: calc(20% + 20rpx)">🍚</text>
+              <view class="mock-dot" style="bottom: 20%"></view>
+            </view>
+            <view class="mock-point-col">
+              <text class="mock-diet-icon-bound" style="bottom: calc(40% + 20rpx)">🍜</text>
+              <view class="mock-dot" style="bottom: 40%"></view>
+            </view>
+            <view class="mock-point-col">
+              <text class="mock-diet-icon-bound" style="bottom: calc(30% + 20rpx)">🍔</text>
+              <view class="mock-dot" style="bottom: 30%"></view>
+            </view>
+            <view class="mock-point-col">
+              <text class="mock-diet-icon-bound" style="bottom: calc(60% + 20rpx)">🍚</text>
+              <view class="mock-dot" style="bottom: 60%"></view>
+            </view>
+            <view class="mock-point-col">
+              <text class="mock-diet-icon-bound" style="bottom: calc(50% + 20rpx)">🍜</text>
+              <view class="mock-dot" style="bottom: 50%"></view>
+            </view>
+            <view class="mock-point-col">
+              <text class="mock-diet-icon-bound" style="bottom: calc(70% + 20rpx)">🍔</text>
+              <view class="mock-dot" style="bottom: 70%"></view>
+            </view>
+            <view class="mock-point-col">
+              <text class="mock-diet-icon-bound" style="bottom: calc(80% + 20rpx)">🍚</text>
+              <view class="mock-dot" style="bottom: 80%"></view>
+            </view>
+          </view>
+          <view class="mock-x-axis">
+            <text class="mock-x-label">5/18</text>
+            <text class="mock-x-label">5/19</text>
+            <text class="mock-x-label">5/20</text>
+            <text class="mock-x-label">5/21</text>
+            <text class="mock-x-label">5/22</text>
+            <text class="mock-x-label">5/23</text>
+            <text class="mock-x-label">5/24</text>
+          </view>
+        </view>
+      </view>
+      <view class="mock-overlay">
+        <text class="mock-overlay-text">期待你记录后的专属体重饮食状态曲线 ✨</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">
+      <text>📝 记录体重</text>
+      <text class="editing-hint" wx:if="{{isExistingRecord}}">✏️ 编辑模式</text>
+    </view>
+    <view class="input-group">
+      <view class="input-row">
+        <text class="input-label">日期</text>
+        <picker mode="date" value="{{date}}" start="2020-01-01" end="{{maxDate}}" bindchange="onDateChange">
+          <view class="input-field picker-field">{{date}}</view>
+        </picker>
+      </view>
+      <view class="input-row">
+        <text class="input-label">体重</text>
+        <input class="input-field" type="digit" placeholder="{{isExistingRecord ? '已记录，可修改' : '请输入体重 (kg)'}}" value="{{weight}}" bindinput="onWeightInput" />
+      </view>
+      <view class="input-row">
+        <text class="input-label">饮食</text>
+        <view class="diet-tags">
+          <view class="diet-tag {{dietStatus === 'fast' ? 'diet-fast-active' : ''}}" data-diet="fast" bindtap="selectDiet">🍜 空腹日</view>
+          <view class="diet-tag {{dietStatus === 'normal' ? 'diet-normal-active' : ''}}" data-diet="normal" bindtap="selectDiet">🍚 正常日</view>
+          <view class="diet-tag {{dietStatus === 'feast' ? 'diet-feast-active' : ''}}" data-diet="feast" bindtap="selectDiet">🍔 放纵日</view>
+        </view>
+      </view>
+      <view class="input-row">
+        <text class="input-label">备注</text>
+        <input class="input-field" placeholder="可选备注" value="{{note}}" bindinput="onNoteInput" />
+      </view>
+      <button class="btn-primary mt-md" bindtap="submitRecord">{{isExistingRecord ? '更新记录' : '保存记录'}}</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">
+      <text>📋 历史记录</text>
+      <text class="record-count" wx:if="{{records.length > 0}}">共 {{records.length}} 条</text>
+    </view>
+    <view wx:if="{{records.length > 0}}" class="record-list">
+      <view class="record-swipe-wrapper"
+        wx:for="{{records}}" wx:key="_id"
+        data-id="{{item._id}}"
+        bindtouchstart="onTouchStart"
+        bindtouchend="onTouchEnd">
+        <view class="record-item {{swipedId === item._id ? 'swiped' : ''}}">
+          <view class="record-content">
+            <view class="record-main">
+              <text class="record-date">{{item.date}}</text>
+              <text class="record-weight text-lg text-bold">{{item.weight}} kg</text>
+              <text class="bmi-tag {{item.bmiTagClass}}" wx:if="{{item.bmiTag}}">{{item.bmiTag}}</text>
+              <text class="diet-record-tag {{item.dietClass}}" wx:if="{{item.dietTag}}">{{item.dietTag}}</text>
+            </view>
+            <view class="record-meta">
+              <text class="record-diff {{item.diffType === 'up' ? 'diff-up' : item.diffType === 'down' ? 'diff-down' : ''}}" wx:if="{{item.diff}}">{{item.diff}} kg</text>
+              <text class="record-note text-secondary" wx:if="{{item.note}}">{{item.note}}</text>
+              <text class="bmi-ref" wx:if="{{item.bmiValue}}">BMI {{item.bmiValue}}</text>
+            </view>
+          </view>
+          <view class="record-delete" data-id="{{item._id}}" bindtap="deleteRecord">
+            <text>删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">还没有记录哦，快去记录吧</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,149 @@
+<view class="container">
+  <view class="progress-header card">
+    <view class="progress-info">
+      <text class="progress-title">今日打卡进度</text>
+      <text class="progress-count">{{completedCount}} / {{totalCount}}</text>
+    </view>
+    <view class="progress-bar-lg">
+      <view class="progress-fill-lg" style="width: {{progressPercent}}%"></view>
+    </view>
+    <text class="progress-percent" wx:if="{{totalCount > 0}}">{{progressPercent}}%</text>
+  </view>
+
+  <view class="card heatmap-card">
+    <view class="card-title">
+      <text>月度打卡日历</text>
+      <text class="heatmap-month">{{heatmapMonth}}</text>
+    </view>
+    <view class="heatmap-weekdays">
+      <text class="weekday-label" wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="heatmap-grid">
+      <view class="heatmap-cell {{item.level}} {{item.isToday ? 'cell-today' : ''}}" wx:for="{{heatmapCells}}" wx:key="date">
+        <text class="cell-day-num" wx:if="{{item.dayNum}}">{{item.dayNum}}</text>
+        <text class="cell-main-icon" wx:if="{{item.mainIcon}}">{{item.mainIcon}}</text>
+        <view class="cell-dot-row" wx:if="{{item.subDots && item.subDots.length > 0}}">
+          <view wx:for="{{item.subDots}}" wx:for-item="dot" wx:key="color"
+            class="cell-sub-dot" style="background: {{dot.color}}"></view>
+        </view>
+      </view>
+    </view>
+    <view class="calendar-legend">
+      <view class="legend-item" wx:for="{{legendItems}}" wx:key="icon">
+        <text class="legend-icon">{{item.icon}}</text>
+        <text class="legend-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card life-event-card">
+    <view class="card-title">
+      <text>🚿 生活事件记录</text>
+    </view>
+    <view class="life-event-list">
+      <view class="life-event-item" wx:for="{{lifeEvents}}" wx:key="_id"
+        data-id="{{item._id}}" bindtap="toggleLifeEvent">
+        <view class="life-event-icon-wrap {{item.todayDone ? 'event-done' : ''}}">
+          <text class="life-event-icon">{{item.icon}}</text>
+        </view>
+        <view class="life-event-info">
+          <text class="life-event-name">{{item.name}}</text>
+          <text class="life-event-count">本月 {{item.monthCount}} 次</text>
+        </view>
+        <view class="life-event-btn {{item.todayDone ? 'btn-done' : ''}}">
+          <text>{{item.todayDone ? '✓ 已记录' : '今天' + item.name}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="add-life-event" bindtap="toggleAddEvent" wx:if="{{!showAddEvent}}">
+      <text class="add-event-text">+ 添加生活事件</text>
+    </view>
+    <view class="add-event-form" wx:if="{{showAddEvent}}">
+      <view class="input-row">
+        <text class="input-label">名称</text>
+        <input class="input-field" placeholder="如：洗头、剪指甲" value="{{eventName}}" bindinput="onEventNameInput" />
+      </view>
+      <view class="icon-selector">
+        <text class="input-label">图标</text>
+        <view class="icon-grid">
+          <view wx:for="{{eventIconList}}" wx:key="*this"
+            class="icon-item {{eventIcon === item ? 'icon-active' : ''}}"
+            data-icon="{{item}}" bindtap="selectEventIcon">
+            {{item}}
+          </view>
+        </view>
+      </view>
+      <view class="add-event-actions">
+        <button class="btn-secondary" bindtap="toggleAddEvent">取消</button>
+        <button class="btn-primary" bindtap="addLifeEvent">添加</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="add-bar">
+    <button class="btn-primary add-btn" bindtap="toggleAdd">{{showAdd ? '收起' : '+ 添加习惯'}}</button>
+  </view>
+
+  <view class="card add-card" wx:if="{{showAdd}}">
+    <view class="card-title">
+      <text>新增习惯</text>
+    </view>
+    <view class="input-group">
+      <view class="input-row">
+        <text class="input-label">名称</text>
+        <input class="input-field" placeholder="如：早起、运动、阅读" value="{{habitName}}" bindinput="onNameInput" />
+      </view>
+      <view class="icon-selector">
+        <text class="input-label">图标</text>
+        <view class="icon-grid">
+          <view wx:for="{{iconList}}" wx:key="*this"
+            class="icon-item {{habitIcon === item ? 'icon-active' : ''}}"
+            data-icon="{{item}}" bindtap="selectIcon">
+            {{item}}
+          </view>
+        </view>
+      </view>
+      <button class="btn-primary mt-md" bindtap="addHabit">确认添加</button>
+    </view>
+  </view>
+
+  <view wx:if="{{habits.length > 0}}" class="habit-grid">
+    <view class="habit-card {{item.checked ? 'habit-checked' : ''}} {{animatingId === item._id ? 'habit-pop' : ''}}"
+      wx:for="{{habits}}" wx:key="_id"
+      data-id="{{item._id}}"
+      data-checked="{{item.checked}}"
+      data-recordid="{{item.recordId}}"
+      bindtap="toggleCheck">
+      <view class="habit-card-header">
+        <text class="habit-card-icon">{{item.icon}}</text>
+        <view class="streak-badge" wx:if="{{item.streak > 0}}">
+          <text class="streak-fire">🔥</text>
+          <text class="streak-text">已连续 {{item.streak}} 天</text>
+        </view>
+      </view>
+      <text class="habit-card-name">{{item.name}}</text>
+      <view class="habit-card-status">
+        <text wx:if="{{item.checked}}" class="status-done">✓ 已打卡</text>
+        <text wx:else class="status-todo">待打卡</text>
+      </view>
+      <view class="habit-card-delete" catchtap="deleteHabit" data-id="{{item._id}}">×</view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{habits.length === 0 && lifeEvents.length === 0}}">
+    <text class="empty-icon">✅</text>
+    <text class="empty-text">还没有习惯，添加一个开始打卡吧</text>
+  </view>
+
+  <view class="card achievement-section" wx:if="{{unlockedAchievements.length > 0}}">
+    <view class="card-title">
+      <text>🏅 治愈勋章</text>
+    </view>
+    <view class="achievement-grid">
+      <view class="achievement-badge" wx:for="{{unlockedAchievements}}" wx:key="id">
+        <text class="badge-icon">{{item.icon}}</text>
+        <text class="badge-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+</view>

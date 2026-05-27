@@ -1,0 +1,69 @@
+<view class="container">
+  <view class="water-hero card">
+    <view class="cup-area" bindtap="drinkWater">
+      <view class="cup-wrapper {{reached ? 'cup-full' : ''}}">
+        <view class="cup-body">
+          <view class="cup-water" style="height: {{waterPercent}}%"></view>
+          <view class="cup-waves">
+            <view class="wave wave-1"></view>
+            <view class="wave wave-2"></view>
+          </view>
+        </view>
+        <view class="cup-handle"></view>
+      </view>
+      <text class="cup-label" wx:if="{{reached}}">今日饮水达标，太棒了！</text>
+    </view>
+
+    <view class="water-stats">
+      <text class="water-current {{reached ? 'text-accent' : ''}}">{{todayAmount}}</text>
+      <text class="water-divider">/</text>
+      <text class="water-target">{{dailyGoal}} ml</text>
+    </view>
+
+    <view class="water-progress">
+      <view class="water-bar">
+        <view class="water-fill" style="width: {{waterPercent}}%"></view>
+      </view>
+      <text class="water-percent">{{waterPercent}}%</text>
+    </view>
+  </view>
+
+  <view class="settings-card card">
+    <view class="card-title">
+      <text>饮水设置</text>
+    </view>
+
+    <view class="setting-row">
+      <text class="setting-label">单杯容量</text>
+      <view class="setting-control">
+        <view class="setting-btn" bindtap="decreaseCup">-</view>
+        <text class="setting-value">{{cupSize}} ml</text>
+        <view class="setting-btn" bindtap="increaseCup">+</view>
+      </view>
+    </view>
+
+    <view class="setting-row">
+      <text class="setting-label">每日目标</text>
+      <view class="setting-control">
+        <view class="setting-btn" bindtap="decreaseGoal">-</view>
+        <text class="setting-value">{{dailyGoal}} ml</text>
+        <view class="setting-btn" bindtap="increaseGoal">+</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="history-card card">
+    <view class="card-title">
+      <text>最近 7 天</text>
+    </view>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{historyList}}" wx:key="date">
+        <text class="history-date">{{item.date}}</text>
+        <view class="history-bar-bg">
+          <view class="history-bar-fill" style="width: {{item.percent}}%"></view>
+        </view>
+        <text class="history-amount {{item.reached ? 'text-accent' : ''}}">{{item.amount}}ml</text>
+      </view>
+    </view>
+  </view>
+</view>

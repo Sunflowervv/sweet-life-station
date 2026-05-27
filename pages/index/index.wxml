@@ -1,0 +1,153 @@
+<view class="container">
+  <view class="greeting">
+    <view class="greeting-row">
+      <view class="greeting-left">
+        <view class="avatar-wrap">
+          <image class="avatar-img" src="/images/avatar.png" mode="aspectFill" binderror="onAvatarError"></image>
+          <view class="avatar-level-badge">{{levelInfo.plant}}</view>
+        </view>
+        <view class="greeting-text-wrap">
+          <text class="greeting-text">小甜生活站</text>
+          <text class="greeting-sub">{{greetingText}}</text>
+          <view class="level-bar-wrap">
+            <text class="level-tag">Lv.{{levelInfo.level}} {{levelInfo.title}}</text>
+            <view class="level-bar">
+              <view class="level-bar-fill" style="width: {{levelInfo.progress}}%"></view>
+            </view>
+            <text class="level-exp">{{levelInfo.currentExp}}/{{levelInfo.nextExp}}</text>
+          </view>
+        </view>
+      </view>
+      <text class="settings-btn" bindtap="goToSettings">⚙</text>
+    </view>
+    <text class="greeting-date">{{today}}</text>
+  </view>
+
+  <view class="widget-habit hero-card">
+    <view class="hero-header">
+      <view class="hero-left">
+        <text class="hero-title">🎯 今日打卡</text>
+        <text class="hero-count" wx:if="{{hasHabits}}">{{habitCompleted}}/{{habitTotal}}</text>
+      </view>
+      <text class="hero-arrow" bindtap="goToHabit">›</text>
+    </view>
+    <block wx:if="{{hasHabits && todayHabits.length > 0}}">
+      <view class="habit-quick-list">
+        <view class="habit-check-item {{item.checked ? 'checked' : ''}}"
+          wx:for="{{todayHabits}}" wx:key="_id"
+          data-id="{{item._id}}" data-checked="{{item.checked}}" data-recordid="{{item.recordId}}"
+          bindtap="quickCheckHabit">
+          <view class="check-circle {{item.checked ? 'checked-circle' : ''}}">
+            <text wx:if="{{item.checked}}">✓</text>
+          </view>
+          <text class="habit-icon">{{item.icon}}</text>
+          <text class="habit-name">{{item.name}}</text>
+        </view>
+      </view>
+    </block>
+    <text class="habit-all-done" wx:elif="{{hasHabits}}">全部完成 ✨</text>
+    <text class="habit-empty" wx:else>去添加习惯吧</text>
+    <view class="hero-progress" wx:if="{{hasHabits}}">
+      <view class="hero-progress-bar">
+        <view class="hero-progress-fill" style="width: {{habitTotal > 0 ? (habitCompleted / habitTotal * 100) : 0}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="widget-weight card" bindtap="goToWeight">
+    <view class="widget-header">
+      <text class="widget-title">⚖️ 今日体重</text>
+      <text class="widget-arrow">›</text>
+    </view>
+    <view class="weight-body" wx:if="{{weightRecorded}}">
+      <text class="weight-num">{{latestWeight}}</text>
+      <view class="weight-capsule {{weightTrendType === 'down' ? 'capsule-down' : weightTrendType === 'up' ? 'capsule-up' : 'capsule-flat'}}" wx:if="{{weightDiff}}">
+        <text>{{weightDiff}}</text>
+      </view>
+    </view>
+    <view class="weight-body" wx:else>
+      <text class="weight-empty">今天还没记录体重哦 ⚖️</text>
+      <text class="weight-hint" wx:if="{{latestWeight !== '未记录'}}">最近: {{latestWeight}}</text>
+    </view>
+  </view>
+
+  <view class="widget-row">
+    <view class="widget-mini card" bindtap="goToFund">
+      <text class="mini-icon">💰</text>
+      <text class="mini-label">今日收益</text>
+      <text class="mini-value {{todayFundTotal > 0 ? 'val-gain' : todayFundTotal < 0 ? 'val-warn' : ''}}">{{todayFundTotal >= 0 ? '+' : ''}}{{todayFundTotal}}</text>
+    </view>
+    <view class="widget-mini card" bindtap="goToCountdown">
+      <text class="mini-icon">⏰</text>
+      <text class="mini-label">最近倒计时</text>
+      <text class="mini-value" wx:if="{{nearestCountdown}}">{{nearestCountdown.days}}天</text>
+      <text class="mini-value val-empty" wx:else>暂无</text>
+    </view>
+  </view>
+
+  <view class="quick-actions card">
+    <view class="card-title">
+      <text>快捷操作</text>
+    </view>
+    <view class="action-grid">
+      <view class="action-item" bindtap="goToWeight">
+        <view class="action-icon-wrap icon-pink"><text class="action-emoji">🏋</text></view>
+        <text class="action-text">记体重</text>
+      </view>
+      <view class="action-item" bindtap="goToFund">
+        <view class="action-icon-wrap icon-yellow"><text class="action-emoji">💰</text></view>
+        <text class="action-text">记收益</text>
+      </view>
+      <view class="action-item" bindtap="goToCountdown">
+        <view class="action-icon-wrap icon-blue"><text class="action-emoji">⏰</text></view>
+        <text class="action-text">倒计时</text>
+      </view>
+      <view class="action-item" bindtap="goToHabit">
+        <view class="action-icon-wrap icon-purple"><text class="action-emoji">✅</text></view>
+        <text class="action-text">打卡</text>
+      </view>
+      <view class="action-item" bindtap="onWaterTap">
+        <view class="action-icon-wrap icon-mint water-wrap {{waterAnim ? 'water-anim' : ''}}">
+          <text class="action-emoji">💧</text>
+          <view class="water-bubbles">
+            <view class="water-bubble {{waterAnim ? 'bubble-show' : ''}}"></view>
+            <view class="water-bubble {{waterAnim ? 'bubble-show' : ''}}"></view>
+            <view class="water-bubble {{waterAnim ? 'bubble-show' : ''}}"></view>
+          </view>
+        </view>
+        <view class="float-tips-area">
+          <view class="float-tip {{item.show ? 'tip-show' : ''}}" wx:for="{{waterTips}}" wx:key="index">{{item.text}}</view>
+        </view>
+        <text class="action-text">喝水</text>
+      </view>
+      <view class="action-item" bindtap="onMuyuTap">
+        <view class="action-icon-wrap icon-orange muyu-wrap {{muyuAnim ? 'muyu-anim' : ''}}">
+          <text class="action-emoji">🪵</text>
+        </view>
+        <view class="float-tips-area">
+          <view class="float-tip muyu-float {{item.show ? 'tip-show' : ''}}" wx:for="{{muyuTips}}" wx:key="index">{{item.text}}</view>
+        </view>
+        <text class="action-text">木鱼</text>
+      </view>
+      <view class="action-item" bindtap="goToDice">
+        <view class="action-icon-wrap icon-green"><text class="action-emoji">🎲</text></view>
+        <text class="action-text">骰子</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="achievement-popup {{showAchievementPopup ? 'popup-show' : ''}}" bindtap="closeAchievementPopup" wx:if="{{newAchievements.length > 0}}">
+    <view class="achievement-card" catchtap="">
+      <text class="achievement-title">🎉 解锁新勋章</text>
+      <view class="achievement-list">
+        <view class="achievement-item" wx:for="{{newAchievements}}" wx:key="id">
+          <text class="achievement-icon">{{item.icon}}</text>
+          <view class="achievement-info">
+            <text class="achievement-name">{{item.name}}</text>
+            <text class="achievement-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

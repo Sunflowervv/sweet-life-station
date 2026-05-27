@@ -1,0 +1,170 @@
+<view class="container">
+  <view class="overview-card card">
+    <view class="overview-wave-bg">
+      <view class="wave-line wave-1"></view>
+      <view class="wave-line wave-2"></view>
+      <view class="wave-line wave-3"></view>
+    </view>
+    <view class="asset-silhouette">
+      <canvas type="2d" id="assetSilhouette" class="asset-silhouette-canvas"></canvas>
+    </view>
+    <text class="overview-title">我的小金库</text>
+    <view class="overview-main">
+      <text class="overview-label">总资产</text>
+      <text class="overview-amount">{{totalAsset}}</text>
+    </view>
+    <view class="overview-row">
+      <view class="overview-block">
+        <text class="overview-label">今日收益</text>
+        <text class="overview-value {{todayTotal >= 0 ? 'text-rise' : 'text-fall'}}">{{todayTotal >= 0 ? '+' : ''}}{{todayTotal}}</text>
+      </view>
+      <view class="overview-divider"></view>
+      <view class="overview-block">
+        <text class="overview-label">累计收益</text>
+        <text class="overview-value {{allTotal >= 0 ? 'text-rise' : 'text-fall'}}">{{allTotal >= 0 ? '+' : ''}}{{allTotal}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card tree-card">
+    <view class="card-title">
+      <text>🌱 财富成长</text>
+    </view>
+    <view class="tree-wrap">
+      <text class="tree-emoji">{{treeEmoji}}</text>
+      <view class="tree-info">
+        <text class="tree-level">{{treeTitle}}</text>
+        <text class="tree-hint">{{treeHint}}</text>
+      </view>
+    </view>
+    <view class="tree-progress-bar">
+      <view class="tree-progress-fill" style="width: {{treeProgress}}%"></view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">
+      <text>基金池管理</text>
+      <view class="add-entry-btn" bindtap="toggleManagePool">{{showManagePool ? '完成' : '管理'}}</view>
+    </view>
+
+    <view wx:if="{{showManagePool}}" class="pool-manage">
+      <view class="pool-add-row">
+        <input class="pool-input" placeholder="输入基金名称" value="{{newPoolName}}" bindinput="onPoolNameInput" />
+        <view class="icon-selector-mini">
+          <view wx:for="{{poolIcons}}" wx:key="*this"
+            class="icon-mini {{newPoolIcon === item ? 'icon-mini-active' : ''}}"
+            data-icon="{{item}}" bindtap="selectPoolIcon">{{item}}</view>
+        </view>
+        <button class="btn-primary btn-sm" bindtap="addPoolFund">添加</button>
+      </view>
+      <view class="pool-list" wx:if="{{fundPool.length > 0}}">
+        <view class="pool-item" wx:for="{{fundPool}}" wx:key="_id">
+          <text class="pool-item-icon">{{item.icon}}</text>
+          <text class="pool-item-name">{{item.name}}</text>
+          <text class="pool-item-del" data-id="{{item._id}}" catchtap="removePoolFund">×</text>
+        </view>
+      </view>
+      <view class="pool-empty" wx:else>
+        <text class="pool-empty-text">暂无基金，先添加几个吧</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">
+      <text>收益录入</text>
+      <view class="add-entry-btn" bindtap="toggleAdd">{{showAdd ? '收起' : '+ 录入'}}</view>
+    </view>
+
+    <view wx:if="{{showAdd}}" class="add-form">
+      <view class="input-row">
+        <text class="input-label">日期</text>
+        <picker mode="date" value="{{date}}" start="2020-01-01" end="{{maxDate}}" bindchange="onDateChange">
+          <view class="input-field picker-field">{{date}}</view>
+        </picker>
+      </view>
+      <view class="input-row" wx:if="{{fundPool.length > 0}}">
+        <text class="input-label">基金</text>
+        <picker range="{{fundPoolNames}}" value="{{selectedPoolIndex}}" bindchange="onPoolSelect">
+          <view class="input-field picker-field {{selectedPoolIndex >= 0 ? '' : 'picker-placeholder'}}">
+            {{selectedPoolIndex >= 0 ? fundPoolNames[selectedPoolIndex] : '请选择基金'}}
+          </view>
+        </picker>
+      </view>
+      <view class="input-row" wx:else>
+        <text class="input-label">基金</text>
+        <input class="input-field" placeholder="请先在基金池中添加基金" disabled="true" />
+      </view>
+      <view class="input-row">
+        <text class="input-label">金额</text>
+        <input class="input-field" type="digit" placeholder="收益金额（亏损用负数）" value="{{amount}}" bindinput="onAmountInput" />
+      </view>
+      <view class="input-row">
+        <text class="input-label">备注</text>
+        <input class="input-field" placeholder="可选备注" value="{{note}}" bindinput="onNoteInput" />
+      </view>
+      <button class="btn-primary mt-md" bindtap="submitRecord">保存记录</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">
+      <text>持仓自选</text>
+    </view>
+    <view wx:if="{{fundList.length > 0}}" class="fund-list">
+      <view class="fund-list-item" wx:for="{{fundList}}" wx:key="name">
+        <view class="fund-list-left">
+          <view class="fund-list-icon">{{item.icon}}</view>
+          <view class="fund-list-info">
+            <text class="fund-list-name">{{item.name}}</text>
+            <text class="fund-list-count">{{item.count}}笔记录</text>
+          </view>
+        </view>
+        <view class="fund-list-right">
+          <text class="fund-list-total {{item.total >= 0 ? 'text-rise' : 'text-fall'}}">{{item.total >= 0 ? '+' : ''}}{{item.total}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">💰</text>
+      <text class="empty-text">暂无持仓，先添加基金池</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">
+      <text>收益明细</text>
+    </view>
+    <view wx:if="{{groupedRecords.length > 0}}">
+      <view class="date-group" wx:for="{{groupedRecords}}" wx:key="date">
+        <view class="date-header" data-date="{{item.date}}" bindtap="toggleGroup">
+          <view class="date-left">
+            <text class="date-text">{{item.date}}</text>
+            <text class="date-count">{{item.items.length}}支基金</text>
+          </view>
+          <view class="date-right">
+            <text class="date-total {{item.isPositive ? 'text-rise' : 'text-fall'}}">{{item.isPositive ? '+' : ''}}{{item.totalStr}}</text>
+            <text class="expand-icon {{expandedDate === item.date ? 'expanded' : ''}}">›</text>
+          </view>
+        </view>
+        <view class="date-items" wx:if="{{expandedDate === item.date}}">
+          <view class="fund-item" wx:for="{{item.items}}" wx:for-item="fund" wx:key="_id">
+            <view class="fund-left">
+              <text class="fund-name">{{fund.fundName}}</text>
+              <text class="fund-note text-secondary" wx:if="{{fund.note}}">{{fund.note}}</text>
+            </view>
+            <view class="fund-right">
+              <text class="fund-amount {{fund.amount >= 0 ? 'text-rise' : 'text-fall'}}">{{fund.amount >= 0 ? '+' : ''}}{{fund.amount}}</text>
+              <text class="fund-delete" data-id="{{fund._id}}" catchtap="deleteRecord">删除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📊</text>
+      <text class="empty-text">暂无收益记录</text>
+    </view>
+  </view>
+</view>

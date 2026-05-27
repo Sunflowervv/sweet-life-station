@@ -1,0 +1,171 @@
+.add-bar {
+  margin-bottom: 24rpx;
+}
+
+.add-btn {
+  width: 100%;
+  font-size: 30rpx;
+}
+
+.input-group {
+  padding: 8rpx 0;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.input-label {
+  width: 80rpx;
+  font-size: 28rpx;
+  color: var(--text-main);
+  flex-shrink: 0;
+}
+
+.input-row .input-field {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.picker-field {
+  display: flex;
+  align-items: center;
+}
+
+.icon-selector {
+  margin-bottom: 16rpx;
+}
+
+.icon-selector .input-label {
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.icon-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.icon-item {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  border-radius: 16rpx;
+  background: rgba(169, 186, 157, 0.06);
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+  color: var(--text-sub);
+}
+
+.icon-active {
+  border-color: var(--primary-color);
+  background: rgba(169, 186, 157, 0.12);
+  color: var(--primary-deep);
+  transform: scale(1.08);
+}
+
+.countdown-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.countdown-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.countdown-icon {
+  font-size: 44rpx;
+}
+
+.countdown-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.countdown-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.countdown-date {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  margin-top: 4rpx;
+}
+
+.countdown-body {
+  display: flex;
+  justify-content: center;
+  padding: 32rpx 0 16rpx;
+}
+
+.countdown-future {
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+}
+
+.days-number {
+  font-size: 72rpx;
+  font-weight: 700;
+  color: var(--primary-deep);
+  line-height: 1;
+}
+
+.days-label {
+  font-size: 28rpx;
+  color: var(--text-sub);
+}
+
+.countdown-today {
+  text-align: center;
+}
+
+.today-text {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #000639;
+}
+
+.countdown-past {
+  text-align: center;
+}
+
+.past-text {
+  font-size: 28rpx;
+  color: var(--text-light);
+}
+
+.countdown-progress {
+  margin-top: 12rpx;
+}
+
+.progress-bar {
+  height: 6rpx;
+  background: rgba(169, 186, 157, 0.1);
+  border-radius: 3rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #99DE9F, #FFB850);
+  border-radius: 3rpx;
+  transition: width 0.3s;
+}
+
+.delete-btn {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  padding: 8rpx 16rpx;
+}

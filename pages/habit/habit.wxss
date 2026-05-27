@@ -1,0 +1,512 @@
+.progress-header {
+  text-align: center;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.progress-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #000639;
+}
+
+.progress-count {
+  font-size: 30rpx;
+  color: #5C6186;
+  font-weight: 600;
+}
+
+.progress-bar-lg {
+  height: 12rpx;
+  background: rgba(0, 6, 57, 0.05);
+  border-radius: 6rpx;
+  overflow: hidden;
+  margin-bottom: 12rpx;
+}
+
+.progress-fill-lg {
+  height: 100%;
+  background: linear-gradient(90deg, #99DE9F, #FFB850);
+  border-radius: 6rpx;
+  transition: width 0.3s;
+}
+
+.progress-percent {
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+
+.heatmap-card {
+  padding-bottom: 24rpx;
+}
+
+.heatmap-month {
+  font-size: 24rpx;
+  color: var(--text-light);
+  font-weight: 400;
+}
+
+.heatmap-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4rpx;
+  margin-bottom: 8rpx;
+}
+
+.weekday-label {
+  text-align: center;
+  font-size: 20rpx;
+  color: var(--text-light);
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6rpx;
+}
+
+.heatmap-cell {
+  aspect-ratio: 1;
+  border-radius: 10rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 4rpx 2rpx;
+  min-height: 72rpx;
+}
+
+.heatmap-cell.empty {
+  background: transparent;
+}
+
+.heatmap-cell.level-0 {
+  background: rgba(0, 6, 57, 0.03);
+}
+
+.heatmap-cell.level-1 {
+  background: #EEF9EF;
+}
+
+.heatmap-cell.level-2 {
+  background: #99DE9F;
+}
+
+.heatmap-cell.level-3 {
+  background: #6BC475;
+}
+
+.heatmap-cell.level-3 .cell-day-num {
+  color: #FFFFFF;
+}
+
+.heatmap-cell.cell-today {
+  box-shadow: inset 0 0 0 2rpx #000639;
+}
+
+.cell-day-num {
+  font-size: 16rpx;
+  color: #000639;
+  line-height: 1;
+  position: absolute;
+  top: 4rpx;
+  left: 6rpx;
+}
+
+.cell-today .cell-day-num {
+  color: #000639;
+  font-weight: 600;
+}
+
+.cell-main-icon {
+  font-size: 22rpx;
+  line-height: 1;
+  margin-top: 6rpx;
+}
+
+.cell-dot-row {
+  display: flex;
+  gap: 4rpx;
+  position: absolute;
+  bottom: 4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cell-sub-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx 20rpx;
+  margin-top: 16rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid rgba(169, 186, 157, 0.08);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.legend-icon {
+  font-size: 20rpx;
+}
+
+.legend-name {
+  font-size: 18rpx;
+  color: var(--text-light);
+}
+
+.life-event-card {
+  padding-bottom: 16rpx;
+}
+
+.life-event-list {
+  margin-bottom: 12rpx;
+}
+
+.life-event-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid rgba(169, 186, 157, 0.06);
+}
+
+.life-event-item:last-child {
+  border-bottom: none;
+}
+
+.life-event-icon-wrap {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 16rpx;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.life-event-icon-wrap.event-done {
+  background: rgba(221, 214, 235, 0.2);
+}
+
+.life-event-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.life-event-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-main);
+  display: block;
+}
+
+.life-event-count {
+  font-size: 22rpx;
+  color: var(--text-light);
+  margin-top: 2rpx;
+  display: block;
+}
+
+.life-event-btn {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  background: var(--primary-light);
+  color: var(--primary-deep);
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.life-event-btn.btn-done {
+  background: rgba(92, 97, 134, 0.08);
+  color: #5C6186;
+}
+
+.add-life-event {
+  padding: 12rpx 0;
+  text-align: center;
+}
+
+.add-event-text {
+  font-size: 26rpx;
+  color: var(--primary-deep);
+}
+
+.add-event-form {
+  border-top: 1rpx solid rgba(169, 186, 157, 0.08);
+  padding-top: 16rpx;
+  animation: slideDown 0.3s ease;
+}
+
+.add-event-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 8rpx;
+}
+
+.add-event-actions .btn-secondary {
+  flex: 1;
+  font-size: 26rpx;
+  background: var(--primary-light);
+  color: var(--text-sub);
+  border: none;
+}
+
+.add-event-actions .btn-primary {
+  flex: 1;
+  font-size: 26rpx;
+}
+
+.add-bar {
+  margin-bottom: 24rpx;
+}
+
+.add-btn {
+  width: 100%;
+  font-size: 30rpx;
+}
+
+.add-card {
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.input-group {
+  padding: 8rpx 0;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.input-label {
+  width: 80rpx;
+  font-size: 28rpx;
+  color: var(--text-main);
+  flex-shrink: 0;
+}
+
+.input-row .input-field {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.icon-selector {
+  margin-bottom: 16rpx;
+}
+
+.icon-selector .input-label {
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.icon-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.icon-item {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  border-radius: 16rpx;
+  background: var(--primary-light);
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+  color: var(--text-sub);
+}
+
+.icon-active {
+  border-color: var(--primary-color);
+  background: rgba(168, 181, 160, 0.15);
+  color: var(--primary-deep);
+  transform: scale(1.08);
+}
+
+.habit-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #000639;
+}
+
+.habit-subtitle {
+  font-size: 22rpx;
+  color: #5C6186;
+}
+
+.habit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.habit-card {
+  background: var(--card-color);
+  border-radius: var(--card-radius);
+  padding: 28rpx 20rpx;
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  position: relative;
+  transition: all 0.2s;
+  border: 2rpx solid transparent;
+}
+
+.habit-card:active {
+  transform: scale(0.96);
+}
+
+.habit-checked {
+  background: rgba(221, 214, 235, 0.08);
+  border-color: rgba(221, 214, 235, 0.2);
+}
+
+.habit-pop {
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.12); }
+  50% { transform: scale(0.96); }
+  70% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.habit-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  margin-bottom: 4rpx;
+}
+
+.habit-card-icon {
+  font-size: 44rpx;
+  display: block;
+}
+
+.streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rpx;
+  background: rgba(244, 199, 182, 0.15);
+  padding: 2rpx 10rpx;
+  border-radius: 12rpx;
+}
+
+.streak-fire {
+  font-size: 18rpx;
+}
+
+.streak-text {
+  font-size: 18rpx;
+  color: #FFB850;
+  font-weight: 600;
+}
+
+.habit-card-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text-main);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.habit-checked .habit-card-name {
+  color: var(--text-sub);
+}
+
+.habit-card-status {
+  margin-top: 4rpx;
+}
+
+.status-done {
+  font-size: 22rpx;
+  color: #5C6186;
+  font-weight: 500;
+}
+
+.status-todo {
+  font-size: 22rpx;
+  color: var(--text-light);
+}
+
+.habit-card-delete {
+  position: absolute;
+  top: 8rpx;
+  right: 12rpx;
+  width: 36rpx;
+  height: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: var(--text-light);
+  border-radius: 50%;
+}
+
+.habit-card-delete:active {
+  color: var(--primary-deep);
+}
+
+.achievement-section {
+  padding: 28rpx 32rpx;
+}
+
+.achievement-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.achievement-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  padding: 16rpx 12rpx;
+  background: rgba(221, 214, 235, 0.15);
+  border-radius: 20rpx;
+  min-width: 100rpx;
+}
+
+.badge-icon {
+  font-size: 40rpx;
+}
+
+.badge-name {
+  font-size: 18rpx;
+  color: #5C6186;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}

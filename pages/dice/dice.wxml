@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="dice-hero card">
+    <view class="dice-type-tabs">
+      <view class="type-tab {{diceType === 6 ? 'type-active' : ''}}" bindtap="setDiceType" data-type="6">D6</view>
+      <view class="type-tab {{diceType === 12 ? 'type-active' : ''}}" bindtap="setDiceType" data-type="12">D12</view>
+      <view class="type-tab {{diceType === 20 ? 'type-active' : ''}}" bindtap="setDiceType" data-type="20">D20</view>
+    </view>
+
+    <view class="dice-display">
+      <view class="dice-shape {{rolling ? 'dice-rolling' : ''}}">
+        <text class="dice-number {{rolling ? 'number-blur' : ''}}">{{rolling ? rollingNumber : result}}</text>
+      </view>
+    </view>
+
+    <view class="dice-info">
+      <text class="dice-range">{{diceType}} 面骰 · 范围 1~{{diceType}}</text>
+    </view>
+
+    <view class="roll-btn btn-primary" bindtap="rollDice">
+      🎲 掷骰子
+    </view>
+  </view>
+
+  <view class="shake-tip card">
+    <view class="card-title">
+      <text>摇一摇也能掷骰子哦</text>
+    </view>
+    <text class="shake-desc">拿起手机摇一摇，即可触发掷骰</text>
+  </view>
+
+  <view class="history-card card">
+    <view class="card-title">
+      <text>掷骰记录</text>
+      <text class="clear-btn" bindtap="clearHistory">清除</text>
+    </view>
+    <view class="history-list" wx:if="{{historyList.length > 0}}">
+      <view class="history-item" wx:for="{{historyList}}" wx:key="index">
+        <view class="history-type">D{{item.type}}</view>
+        <view class="history-result">{{item.result}}</view>
+        <text class="history-time">{{item.time}}</text>
+      </view>
+    </view>
+    <view class="empty-state" wx:else>
+      <text class="empty-text">还没有掷过骰子</text>
+    </view>
+  </view>
+</view>

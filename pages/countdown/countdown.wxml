@@ -1,0 +1,69 @@
+<view class="container">
+  <view class="add-bar">
+    <button class="btn-primary add-btn" bindtap="toggleAdd">{{showAdd ? '收起' : '+ 添加倒计时'}}</button>
+  </view>
+
+  <view class="card" wx:if="{{showAdd}}">
+    <view class="card-title">
+      <text>新增倒计时</text>
+    </view>
+    <view class="input-group">
+      <view class="input-row">
+        <text class="input-label">名称</text>
+        <input class="input-field" placeholder="如：生日、纪念日" value="{{name}}" bindinput="onNameInput" />
+      </view>
+      <view class="input-row">
+        <text class="input-label">日期</text>
+        <picker mode="date" value="{{targetDate}}" start="{{minDate}}" bindchange="onDateChange">
+          <view class="input-field picker-field">{{targetDate || '选择日期'}}</view>
+        </picker>
+      </view>
+      <view class="icon-selector">
+        <text class="input-label">图标</text>
+        <view class="icon-grid">
+          <view wx:for="{{iconList}}" wx:key="*this"
+            class="icon-item {{icon === item ? 'icon-active' : ''}}"
+            data-icon="{{item}}" bindtap="selectIcon">
+            {{item}}
+          </view>
+        </view>
+      </view>
+      <button class="btn-primary mt-md" bindtap="addCountdown">确认添加</button>
+    </view>
+  </view>
+
+  <view wx:if="{{countdowns.length > 0}}">
+    <view class="countdown-card card" wx:for="{{countdowns}}" wx:key="_id">
+      <view class="countdown-header">
+        <text class="countdown-icon">{{item.icon}}</text>
+        <view class="countdown-info">
+          <text class="countdown-name">{{item.name}}</text>
+          <text class="countdown-date">{{item.targetDate}}</text>
+        </view>
+        <text class="delete-btn" data-id="{{item._id}}" bindtap="deleteCountdown">删除</text>
+      </view>
+      <view class="countdown-body">
+        <view wx:if="{{item.isToday}}" class="countdown-today">
+          <text class="today-text">🎉 就是今天！</text>
+        </view>
+        <view wx:elif="{{item.isPast}}" class="countdown-past">
+          <text class="past-text">已过去 {{-item.daysLeft}} 天</text>
+        </view>
+        <view wx:else class="countdown-future">
+          <text class="days-number">{{item.daysLeft}}</text>
+          <text class="days-label">天后</text>
+        </view>
+      </view>
+      <view class="countdown-progress" wx:if="{{!item.isPast && !item.isToday}}">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{item.daysLeft > 365 ? 5 : (1 - item.daysLeft / 365) * 100}}%"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">⏰</text>
+    <text class="empty-text">还没有倒计时，添加一个吧</text>
+  </view>
+</view>

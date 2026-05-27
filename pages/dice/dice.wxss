@@ -1,0 +1,147 @@
+.dice-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 32rpx;
+}
+
+.dice-type-tabs {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 40rpx;
+}
+
+.type-tab {
+  padding: 10rpx 32rpx;
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  background: rgba(169, 186, 157, 0.06);
+  color: var(--text-sub);
+  transition: all 0.2s;
+}
+
+.type-active {
+  background: var(--primary-deep);
+  color: #FFFFFF;
+}
+
+.dice-display {
+  margin-bottom: 24rpx;
+}
+
+.dice-shape {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 28rpx;
+  background: var(--card-color);
+  border: 3rpx solid rgba(169, 186, 157, 0.2);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s;
+}
+
+.dice-rolling {
+  animation: diceShake 0.1s linear infinite;
+}
+
+@keyframes diceShake {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(5deg) scale(1.02); }
+  50% { transform: rotate(-5deg) scale(0.98); }
+  75% { transform: rotate(3deg) scale(1.01); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.dice-number {
+  font-size: 80rpx;
+  font-weight: 700;
+  color: var(--primary-deep);
+  line-height: 1;
+}
+
+.number-blur {
+  animation: numberFlicker 0.08s linear infinite;
+}
+
+@keyframes numberFlicker {
+  0% { opacity: 0.4; }
+  50% { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+
+.dice-info {
+  margin-bottom: 32rpx;
+}
+
+.dice-range {
+  font-size: 24rpx;
+  color: var(--text-light);
+  letter-spacing: 1rpx;
+}
+
+.roll-btn {
+  width: 100%;
+  max-width: 400rpx;
+  font-size: 32rpx;
+  padding: 24rpx 0;
+}
+
+.shake-tip {
+  margin-bottom: 24rpx;
+}
+
+.shake-desc {
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+
+.clear-btn {
+  font-size: 24rpx;
+  color: var(--text-light);
+  padding: 4rpx 12rpx;
+}
+
+.history-card {
+  margin-bottom: 24rpx;
+}
+
+.history-list {
+  padding: 4rpx 0;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid rgba(169, 186, 157, 0.08);
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-type {
+  font-size: 22rpx;
+  color: var(--text-light);
+  background: rgba(169, 186, 157, 0.08);
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.history-result {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--primary-deep);
+  min-width: 60rpx;
+}
+
+.history-time {
+  flex: 1;
+  text-align: right;
+  font-size: 22rpx;
+  color: var(--text-light);
+}
