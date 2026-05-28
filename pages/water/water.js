@@ -33,10 +33,14 @@ Page({
     waterPercent: 0,
     reached: false,
     historyList: [],
-    tips: []
+    tips: [],
+    statusClass: 'dry',
+    statusText: '脱水干瘪 🌵',
+    isBadgePop: false
   },
 
   tipIndex: 0,
+  lastStatusClass: '',
 
   onLoad() {
     this.loadSettings()
@@ -64,6 +68,40 @@ Page({
     })
   },
 
+  updateStatus(percent) {
+    let statusClass = ''
+    let statusText = ''
+
+    if (percent <= 25) {
+      statusClass = 'dry'
+      statusText = '脱水干瘪 🌵'
+    } else if (percent <= 60) {
+      statusClass = 'watering'
+      statusText = '正在注水 🐳'
+    } else if (percent < 100) {
+      statusClass = 'hydrated'
+      statusText = '水光少女 🌸'
+    } else {
+      statusClass = 'perfect'
+      statusText = '多汁蜜桃 🍑'
+    }
+
+    const isBadgePop = statusClass !== this.lastStatusClass
+    this.lastStatusClass = statusClass
+
+    this.setData({
+      statusClass,
+      statusText,
+      isBadgePop
+    })
+
+    if (isBadgePop) {
+      setTimeout(() => {
+        this.setData({ isBadgePop: false })
+      }, 400)
+    }
+  },
+
   loadTodayData() {
     const today = getToday()
     const allData = wx.getStorageSync('water_records') || {}
@@ -75,6 +113,7 @@ Page({
       waterPercent: percent,
       reached
     })
+    this.updateStatus(percent)
   },
 
   loadHistory() {
@@ -136,7 +175,7 @@ Page({
     setTimeout(() => {
       const currentTips = this.data.tips.filter(t => t.id !== tipId)
       this.setData({ tips: currentTips })
-    }, 1600)
+    }, 2100)
 
     this.loadTodayData()
     this.loadHistory()

@@ -8,6 +8,7 @@
       </view>
 
       <view class="cup-wrapper {{reached ? 'cup-full' : ''}}">
+        <view class="water-status-badge status-{{statusClass}} {{isBadgePop ? 'pop' : ''}}">{{statusText}}</view>
         <view class="cup-body">
           <view class="cup-glass-highlight"></view>
           <view class="cup-glass-edge"></view>

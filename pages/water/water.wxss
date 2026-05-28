@@ -50,15 +50,15 @@
 }
 
 .tip-item.tip-show {
-  animation: tipFloat 1500ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation: tipFloat 2000ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
 
 .tip-item.tip-show.tip-left {
-  animation: tipFloatLeft 1500ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation: tipFloatLeft 2000ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
 
 .tip-item.tip-show.tip-right {
-  animation: tipFloatRight 1500ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation: tipFloatRight 2000ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
 
 @keyframes tipFloatLeft {
@@ -120,6 +120,53 @@
   width: 220rpx;
   height: 280rpx;
   margin-bottom: 16rpx;
+}
+
+.water-status-badge {
+  position: absolute;
+  top: -10rpx;
+  right: -30rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 100rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #000639;
+  box-shadow: 4rpx 4rpx 0rpx #000639;
+  z-index: 20;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.status-dry {
+  background: #FEEBEB;
+  color: #F76360;
+}
+
+.status-watering {
+  background: #FFF5E6;
+  color: #FFB850;
+}
+
+.status-hydrated {
+  background: #EEF9EF;
+  color: #99DE9F;
+}
+
+.status-perfect {
+  background: #F3E6FA;
+  color: #B39DDB;
+}
+
+.water-status-badge.pop {
+  animation: badgePop 0.4s ease-in-out;
+}
+
+@keyframes badgePop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
 }
 
 .cup-body {
