@@ -133,6 +133,10 @@
         <view class="action-icon-wrap icon-green"><text class="action-emoji">🎲</text></view>
         <text class="action-text">骰子</text>
       </view>
+      <view class="action-item" bindtap="goToBeads">
+        <view class="action-icon-wrap icon-beads"><text class="action-emoji">🧩</text></view>
+        <text class="action-text">拼豆工坊</text>
+      </view>
     </view>
   </view>
 
@@ -150,4 +154,6 @@
       </view>
     </view>
   </view>
+
+  <desktop-pet id="globalPet"></desktop-pet>
 </view>

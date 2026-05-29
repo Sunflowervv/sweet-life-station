@@ -327,6 +327,7 @@ Page({
           completed: true
         })
         growth.addExp('habit')
+        this._triggerPetAction('habit')
       }
       this.loadData()
     } catch (err) {
@@ -347,6 +348,11 @@ Page({
     } catch (err) {
       console.error('删除失败', err)
     }
+  },
+
+  _triggerPetAction(action) {
+    const pet = this.selectComponent('#globalPet')
+    if (pet && pet.onHabitAction) pet.onHabitAction()
   },
 
   onShareAppMessage() {

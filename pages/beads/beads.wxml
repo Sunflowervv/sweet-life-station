@@ -1,0 +1,132 @@
+<view class="container">
+  <view class="upload-section card" wx:if="{{!hasImage}}">
+    <view class="upload-box" bindtap="chooseImage">
+      <text class="upload-icon">📷</text>
+      <text class="upload-text">拍摄或上传图片</text>
+      <text class="upload-hint">支持拍照或从相册选取</text>
+    </view>
+  </view>
+
+  <block wx:if="{{hasImage}}">
+    <view class="crop-section card" wx:if="{{!cropConfirmed}}">
+      <view class="crop-title">
+        <text class="crop-title-text">调整拼豆区域</text>
+        <text class="crop-title-hint">拖动方框选择要拼豆的区域</text>
+      </view>
+
+      <view class="crop-container" id="cropContainer">
+        <image class="crop-img" src="{{imagePath}}" mode="aspectFit" bindload="onImageLoad"></image>
+
+        <view class="crop-overlay">
+          <view class="crop-mask crop-mask-top" style="height: {{cropTop}}px;"></view>
+          <view class="crop-middle-row">
+            <view class="crop-mask crop-mask-left" style="width: {{cropLeft}}px;"></view>
+            <view class="crop-frame" style="width: {{cropSize}}px; height: {{cropSize}}px;"
+              bindtouchstart="onCropTouchStart" bindtouchmove="onCropTouchMove" bindtouchend="onCropTouchEnd">
+              <view class="crop-handle crop-handle-tl" data-handle="tl"></view>
+              <view class="crop-handle crop-handle-tr" data-handle="tr"></view>
+              <view class="crop-handle crop-handle-bl" data-handle="bl"></view>
+              <view class="crop-handle crop-handle-br" data-handle="br"></view>
+              <view class="crop-crosshair crop-crosshair-h"></view>
+              <view class="crop-crosshair crop-crosshair-v"></view>
+            </view>
+            <view class="crop-mask crop-mask-right" style="flex: 1;"></view>
+          </view>
+          <view class="crop-mask crop-mask-bottom" style="flex: 1;"></view>
+        </view>
+      </view>
+
+      <view class="crop-actions">
+        <view class="btn-repick" bindtap="chooseImage">
+          <text>重新选图</text>
+        </view>
+        <view class="btn-crop-confirm" bindtap="confirmCrop" hover-class="btn-magic-active">
+          <text>确认区域 ✂️</text>
+        </view>
+      </view>
+    </view>
+
+    <block wx:if="{{cropConfirmed}}">
+      <view class="preview-section card">
+        <image class="preview-img" src="{{imagePath}}" mode="aspectFit"></image>
+        <view class="preview-crop-indicator">已选定拼豆区域</view>
+      </view>
+
+      <view class="params-section card">
+        <view class="param-row">
+          <text class="param-label">画布大小</text>
+          <view class="param-options">
+            <view class="param-opt {{gridSize === 16 ? 'opt-active' : ''}}" bindtap="setGridSize" data-size="16">16×16</view>
+            <view class="param-opt {{gridSize === 32 ? 'opt-active' : ''}}" bindtap="setGridSize" data-size="32">32×32</view>
+            <view class="param-opt {{gridSize === 48 ? 'opt-active' : ''}}" bindtap="setGridSize" data-size="48">48×48</view>
+          </view>
+        </view>
+        <view class="param-row">
+          <text class="param-label">色彩饱和度</text>
+          <slider class="param-slider" min="50" max="200" value="{{saturation}}" block-size="20" activeColor="#99DE9F" backgroundColor="rgba(0,6,57,0.05)" bindchange="onSaturationChange" />
+        </view>
+        <view class="param-row">
+          <text class="param-label">对比度</text>
+          <slider class="param-slider" min="50" max="200" value="{{contrast}}" block-size="20" activeColor="#FFB850" backgroundColor="rgba(0,6,57,0.05)" bindchange="onContrastChange" />
+        </view>
+      </view>
+
+      <view class="action-row">
+        <view class="btn-magic" bindtap="processBeads" hover-class="btn-magic-active">
+          <text>魔法变拼豆 ✨</text>
+        </view>
+        <view class="btn-repick" bindtap="reCrop">
+          <text>重选区域</text>
+        </view>
+      </view>
+    </block>
+  </block>
+
+  <view class="result-section" wx:if="{{hasResult}}">
+    <view class="result-header">
+      <text class="result-title">拼豆图纸</text>
+      <view class="result-actions">
+        <view class="btn-save" bindtap="savePattern">收藏图纸 ⭐</view>
+      </view>
+    </view>
+
+    <view class="canvas-wrap" bindtap="toggleZoom" style="height: {{canvasDisplaySize}}px;">
+      <canvas canvas-id="beadsCanvas" style="width: {{canvasDisplaySize}}px; height: {{canvasDisplaySize}}px;" class="beads-canvas {{isZoomed ? 'canvas-zoomed' : ''}}"></canvas>
+    </view>
+
+    <view class="result-info">
+      <text class="info-text">{{gridSize}}×{{gridSize}} · {{beadCount}} 颗拼豆</text>
+      <text class="info-hint">{{isZoomed ? '点击缩小' : '点击放大数格子'}}</text>
+    </view>
+
+    <view class="color-stats card" wx:if="{{colorStats.length > 0}}">
+      <text class="stats-title">用豆统计</text>
+      <view class="stats-grid">
+        <view class="stat-item" wx:for="{{colorStats}}" wx:key="color">
+          <view class="stat-bead" style="background: {{item.color}};"></view>
+          <text class="stat-count">{{item.count}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="saved-section card" wx:if="{{savedPatterns.length > 0}}">
+    <view class="card-title">
+      <text>已收藏图纸</text>
+    </view>
+    <view class="saved-list">
+      <view class="saved-item" wx:for="{{savedPatterns}}" wx:key="id" bindtap="loadPattern" data-index="{{index}}">
+        <view class="saved-preview">
+          <canvas canvas-id="preview_{{item.id}}" style="width: 120rpx; height: 120rpx;"></canvas>
+        </view>
+        <view class="saved-info">
+          <text class="saved-name">{{item.name}}</text>
+          <text class="saved-detail">{{item.gridSize}}×{{item.gridSize}} · {{item.beadCount}}颗</text>
+        </view>
+        <view class="saved-delete" catchtap="deletePattern" data-index="{{index}}">✕</view>
+      </view>
+    </view>
+  </view>
+
+  <canvas canvas-id="hiddenCanvas" style="width: {{gridSize * 2}}px; height: {{gridSize * 2}}px; position: fixed; left: -9999px; top: -9999px;"></canvas>
+</view>

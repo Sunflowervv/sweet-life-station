@@ -1,0 +1,9 @@
+{
+  "name": "ingredient-research",
+  "version": "1.0.0",
+  "description": "小甜生活站微信小程序",
+  "main": "app.js",
+  "dependencies": {
+    "lottie-miniprogram": "^1.0.12"
+  }
+}

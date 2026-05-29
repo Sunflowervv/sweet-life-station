@@ -456,6 +456,10 @@
   background: #EEF9EF;
 }
 
+.action-icon-wrap.icon-beads {
+  background: #F3E6FA;
+}
+
 .action-emoji {
   font-size: 28rpx;
 }

@@ -257,6 +257,7 @@ Page({
         })
         growth.addExp('habit')
         this._loadLevelInfo()
+        this._triggerPetAction('habit')
       }
       this.loadHabitSummary()
     } catch (err) {
@@ -344,6 +345,19 @@ Page({
 
   goToDice() {
     wx.navigateTo({ url: '/pages/dice/dice' })
+  },
+
+  goToBeads() {
+    wx.navigateTo({ url: '/pages/beads/beads' })
+  },
+
+  _triggerPetAction(action) {
+    const pet = this.selectComponent('#globalPet')
+    if (!pet) return
+    if (action === 'habit' && pet.onHabitAction) pet.onHabitAction()
+    else if (action === 'water' && pet.onWaterAction) pet.onWaterAction()
+    else if (action === 'fund' && pet.onFundAction) pet.onFundAction()
+    else if (action === 'weight' && pet.onWeightAction) pet.onWeightAction()
   },
 
   onShareAppMessage() {

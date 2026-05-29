@@ -1,4 +1,7 @@
 {
   "navigationBarTitleText": "习惯打卡",
-  "enablePullDownRefresh": true
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "desktop-pet": "/components/desktop-pet/index"
+  }
 }

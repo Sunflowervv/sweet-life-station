@@ -1,0 +1,71 @@
+<canvas type="2d" id="mainCanvas" class="main-canvas" wx:if="{{petStatus.has_adopted}}"></canvas>
+
+<view class="pet-tap-area pet-pos-{{positionState}}" wx:if="{{petStatus.has_adopted}}" catchtap="onPetTap"></view>
+
+<view class="pet-ui pet-pos-{{positionState}}" wx:if="{{petStatus.has_adopted}}">
+  <view class="pet-bubble {{bubbleShow ? 'bubble-show' : ''}}" catchtap="onBubbleTap">
+    <view class="bubble-body">
+      <text class="bubble-text">{{bubbleText}}</text>
+    </view>
+    <view class="bubble-arrow"></view>
+  </view>
+
+  <view class="pet-level-badge">Lv.{{petStatus.level}}</view>
+
+  <view class="pet-satiety-bar">
+    <view class="satiety-fill" style="width: {{petStatus.satiety}}%"></view>
+  </view>
+
+  <view class="pet-float-text {{floatText.show ? 'float-show' : ''}}" wx:if="{{floatText.text}}">
+    <text>{{floatText.text}}</text>
+  </view>
+</view>
+
+<view class="praise-dialog {{praiseShow ? 'praise-show' : ''}}" wx:if="{{praiseShow}}" catchtap="onPraiseClose">
+  <view class="praise-card">
+    <view class="praise-flower">💐</view>
+    <text class="praise-text">{{praiseText}}</text>
+    <view class="praise-sparkle praise-sp1">✨</view>
+    <view class="praise-sparkle praise-sp2">🌟</view>
+    <view class="praise-sparkle praise-sp3">💫</view>
+  </view>
+</view>
+
+<view class="adopt-modal {{showAdoptModal ? 'modal-show' : ''}}" wx:if="{{showAdoptModal}}" catchtap="onModalBgTap">
+  <view class="adopt-card" catchtap="">
+    <view class="adopt-header">
+      <text class="adopt-title">来自小甜星球的认领信 ✉️</text>
+      <text class="adopt-sub">选择你的守护伙伴，陪你在小甜生活站一起成长</text>
+    </view>
+
+    <view class="adopt-pet-list">
+      <view class="adopt-pet-item {{selectedPetType === 'cat' ? 'pet-selected cat-selected' : ''}}" data-type="cat" bindtap="selectPetType">
+        <view class="pet-preview-wrap cat-bg">
+          <canvas type="2d" id="adoptCatCanvas" class="adopt-pet-canvas"></canvas>
+        </view>
+        <text class="adopt-pet-name">奶泡小猫</text>
+        <text class="adopt-pet-trait">治愈系 · 日记时打滚</text>
+      </view>
+
+      <view class="adopt-pet-item {{selectedPetType === 'dog' ? 'pet-selected dog-selected' : ''}}" data-type="dog" bindtap="selectPetType">
+        <view class="pet-preview-wrap dog-bg">
+          <canvas type="2d" id="adoptDogCanvas" class="adopt-pet-canvas"></canvas>
+        </view>
+        <text class="adopt-pet-name">吐司小狗</text>
+        <text class="adopt-pet-trait">元气系 · 喝水时转圈圈</text>
+      </view>
+
+      <view class="adopt-pet-item {{selectedPetType === 'rabbit' ? 'pet-selected rabbit-selected' : ''}}" data-type="rabbit" bindtap="selectPetType">
+        <view class="pet-preview-wrap rabbit-bg">
+          <canvas type="2d" id="adoptRabbitCanvas" class="adopt-pet-canvas"></canvas>
+        </view>
+        <text class="adopt-pet-name">蜜桃兔兔</text>
+        <text class="adopt-pet-trait">甜美系 · 瘦身时跳舞</text>
+      </view>
+    </view>
+
+    <view class="adopt-btn {{selectedPetType ? '' : 'adopt-btn-disabled'}}" bindtap="confirmAdopt">
+      <text>带它回家 🏠</text>
+    </view>
+  </view>
+</view>

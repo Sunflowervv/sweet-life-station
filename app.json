@@ -8,6 +8,7 @@
     "pages/water/water",
     "pages/muyu/muyu",
     "pages/dice/dice",
+    "pages/beads/beads",
     "pages/settings/settings"
   ],
   "window": {

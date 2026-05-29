@@ -153,4 +153,6 @@
       <text class="empty-text">还没有记录哦，快去记录吧</text>
     </view>
   </view>
+
+  <desktop-pet id="globalPet"></desktop-pet>
 </view>

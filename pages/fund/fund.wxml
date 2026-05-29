@@ -167,4 +167,6 @@
       <text class="empty-text">暂无收益记录</text>
     </view>
   </view>
+
+  <desktop-pet id="globalPet"></desktop-pet>
 </view>

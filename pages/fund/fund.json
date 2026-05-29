@@ -1,4 +1,7 @@
 {
   "navigationBarTitleText": "基金收益",
-  "enablePullDownRefresh": true
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "desktop-pet": "/components/desktop-pet/index"
+  }
 }

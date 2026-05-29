@@ -178,6 +178,7 @@ Page({
       } else {
         await dbModule.addRecord('weights', { date, ...saveData })
         growth.addExp('weight')
+        this._triggerPetAction('weight')
         wx.showToast({ title: '已记录', icon: 'success' })
       }
       this.setData({ weight: '', note: '', dietStatus: '', editingId: '', isExistingRecord: false, showInput: false })
@@ -474,6 +475,11 @@ Page({
     } catch (err) {
       console.error('删除失败', err)
     }
+  },
+
+  _triggerPetAction(action) {
+    const pet = this.selectComponent('#globalPet')
+    if (pet && pet.onWeightAction) pet.onWeightAction()
   },
 
   onShareAppMessage() {

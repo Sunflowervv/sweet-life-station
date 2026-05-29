@@ -156,6 +156,8 @@ Page({
     allData[today] = newAmount
     wx.setStorageSync('water_records', allData)
 
+    this._triggerPetAction('water')
+
     const newPercent = this.data.dailyGoal > 0 ? Math.min(Math.round(newAmount / this.data.dailyGoal * 100), 100) : 0
     const tipText = this.getTipText(newPercent)
     const isMint = Math.random() < 0.4
@@ -207,6 +209,11 @@ Page({
     this.saveSettings()
     this.loadTodayData()
     this.loadHistory()
+  },
+
+  _triggerPetAction(action) {
+    const pet = this.selectComponent('#globalPet')
+    if (pet && pet.onWaterAction) pet.onWaterAction()
   },
 
   onShareAppMessage() {

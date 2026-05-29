@@ -164,6 +164,7 @@ Page({
         note: note || ''
       })
       growth.addExp('fund')
+      this._triggerPetAction('fund')
       wx.showToast({ title: '已记录', icon: 'success' })
       this.setData({ fundName: '', amount: '', note: '', selectedPoolIndex: -1, showAdd: false })
       this.loadRecords()
@@ -294,6 +295,11 @@ Page({
     } catch (err) {
       console.error('删除失败', err)
     }
+  },
+
+  _triggerPetAction(action) {
+    const pet = this.selectComponent('#globalPet')
+    if (pet && pet.onFundAction) pet.onFundAction()
   },
 
   onShareAppMessage() {
